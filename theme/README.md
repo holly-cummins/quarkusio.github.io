@@ -54,9 +54,18 @@ Then, in the site:
 - for a styled 404 page, nothing to do: the theme provides `content/404.md` (layout `error-page`). To change the wording, add
   your own `content/404.md` with `layout: error-page`; it replaces the theme one. The layout renders the `Error 404`
   heading, then the page body,
-- provide the footer content in `projectfooter.yaml`, in the site data dir: `footer_text`, `links` and
-  `more_links`, see quarkus.io's `_data/projectfooter.yaml`. The link URLs are rendered as written, so a
-  site under a root path should use absolute URLs or include the root path,
+- the footer content comes from `projectfooter.yaml` (`footer_text`, `links`, `more_links`, `footer_repo_url`). The
+  theme has a default one (`data/projectfooter.yaml`) that a site gets without doing anything, as long as its data
+  dir is Roq's default, `data`. A site's own `projectfooter.yaml` replaces the theme's as a whole, so copy it to
+  change the links. To only change the wording, set `quarkus-website-theme.footer-text` and/or
+  `quarkus-website-theme.footer-repo-url` (a "fork the website" sentence with a link to the site's repository,
+  after the text), which win over the file. Link URLs starting with `/` are resolved against
+  `quarkus-website-theme.links-url` (like the header menus), other URLs are rendered as written. A site with another
+  data dir must have its own `projectfooter.yaml`, because Roq only finds data in the configured dir, or map the
+  theme's `data` folder to its data dir at build time, like quarkus.io's `pom.xml` does for `_data`. The default
+  includes a Languages group (the quarkus.io translations), so a site that doesn't want it needs its own file,
+- redirect pages (`layout: redirect`, with `link` and `newUrl` in the front matter, and `external: true` when `newUrl`
+  is not on the site) use the theme's `redirect` layout,
 - load the site's own assets with `site.url.fromRoot('/assets/...')` in templates. A URL written with a
   leading slash points at the server root, which is not the site root when the site is served under a
   `quarkus.http.root-path` (a GitHub Pages project site, for example). The theme's own assets already do this.

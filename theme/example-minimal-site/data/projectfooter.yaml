@@ -1,7 +1,0 @@
-footer_text: "Example footer text"
-links:
-  - title: Navigation
-    width: 1
-    subfolderitems:
-      - page: Home
-        url: https://quarkus.io/

@@ -101,7 +101,14 @@
                     <!-- Only needed in the packaged theme jar -->
                     <exclude>META-INF/**</exclude>
                     <exclude>application.properties</exclude>
+                    <!-- Mapped to this site's data dir (_data) below -->
+                    <exclude>data/**</exclude>
                 </excludes>
+            </resource>
+            <!-- The theme's default data (footer), in quarkus.io's data dir (quarkus.roq.data.dir=_data) -->
+            <resource>
+                <directory>theme/src/main/resources/data</directory>
+                <targetPath>_data</targetPath>
             </resource>
         </resources>
         <plugins>
